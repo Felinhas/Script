@@ -1,0 +1,116 @@
+-- open source deixe os créditos 
+
+local redzlib = loadstring(game:HttpGet("https://raw.githubusercontent.com/tbao143/Library-ui/refs/heads/main/Redzhubui"))()
+
+local Window = redzlib:MakeWindow({
+    Title = "Sh Hub | Eb da zayun",
+    SubTitle = "by Wtf",
+    SaveFolder = "testando"
+  })
+
+  Window:AddMinimizeButton({
+    Button = { Image = "rbxassetid://", BackgroundTransparency = 0 },
+    Corner = { CornerRadius = UDim.new(35, 1) },
+})
+
+
+
+local Tab1 = Window:MakeTab({"Credits", "info"})
+local Paragraph = Tab1:AddParagraph({"Bom uso!",})
+local Tab2 = Window:MakeTab({"Functions", "skull"})
+local Section = Tab2:AddSection({"Wall Fling"})
+local Paragraph = Tab2:AddParagraph{("encoste nos player para usar")}
+
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local lp = Players.LocalPlayer
+
+local char = lp.Character or lp.CharacterAdded:Wait()
+local hrp = char:WaitForChild("HumanoidRootPart")
+
+local walkflingEnabled = false
+local flingPower = 2500 -- força 
+
+local function ApplyImpactFling(otherHRP)
+    if not otherHRP then return end
+
+    local direction = (otherHRP.Position - hrp.Position).Unit
+    otherHRP.Velocity = direction * flingPower
+end
+
+
+RunService.Heartbeat:Connect(function()
+    if not walkflingEnabled then return end
+
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= lp and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+            local targetHRP = plr.Character.HumanoidRootPart
+            local distance = (targetHRP.Position - hrp.Position).Magnitude
+
+            -- Encostou (hitbox de impacto)
+            if distance < 4 then
+                ApplyImpactFling(targetHRP)
+            end
+        end
+    end
+end)
+
+local function WalkFling(state)
+    walkflingEnabled = state
+end
+
+Tab2:AddButton({
+    Title = " Ligar WalkFling",
+    Callback = function()
+        WalkFling(true)
+    end
+})
+
+Tab2:AddButton({
+    Title = "Desligar WalkFling ",
+    Callback = function()
+        WalkFling(false)
+    end
+})
+
+local Section = Tab2:AddSection({"Noclip"})
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local lp = Players.LocalPlayer
+local char = lp.Character or lp.CharacterAdded:Wait()
+
+local noclipEnabled = false
+
+local function Noclip(state)
+    noclipEnabled = state
+    if not state then
+        for _, v in ipairs(char:GetDescendants()) do
+            if v:IsA("BasePart") then
+                v.CanCollide = true
+            end
+        end
+    end
+end
+
+RunService.Stepped:Connect(function()
+    if noclipEnabled then
+        for _, v in ipairs(char:GetDescendants()) do
+            if v:IsA("BasePart") then
+                v.CanCollide = false
+            end
+        end
+    end
+end)
+
+Tab2:AddToggle({
+    Title = "Noclip",
+    Default = false,
+    Callback = function(value)
+        Noclip(value)
+    end
+})
+local Section = Tab2:AddSection({("Tp( em breve pq sou preguiçoso)")})
+
