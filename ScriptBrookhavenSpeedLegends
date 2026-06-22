@@ -1,0 +1,7 @@
+local placeId = game.PlaceId
+
+if placeId == 3101667897 then
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Felinhas/Script/refs/heads/main/SpeedLegends"))()
+elseif placeId == 4924922222 then
+    loadstring(game:HttpGet("https://gist.githubusercontent.com/wzleandro10/a9583c7a09d259f1b30ec387314453ef/raw/0bffbe4853cb93d1a0ddef630c883c0d30624ce5/dz7hub.lua"))()
+end
